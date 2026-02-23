@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ICE ARENA | Оплата успешна</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- ШАПКА -->
+    <header class="header">
+        <div class="container header-container">
+            <div class="logo">
+                <i class="fas fa-skating"></i>
+                <span>ICE ARENA</span>
+            </div>
+        </div>
+    </header>
+
+    <!-- УСПЕХ -->
+    <section class="success-page">
+        <div class="container">
+            <div class="success-card">
+                <div class="success-icon">
+                    <i class="fas fa-check-circle"></i>
+                </div>
+                
+                <h1>Оплата прошла успешно!</h1>
+                
+                <div class="success-details">
+                    <div class="detail-item">
+                        <span class="detail-label">Номер заказа:</span>
+                        <span class="detail-value" id="orderNumber">ICE-2024-0001</span>
+                    </div>
+                    <div class="detail-item">
+                        <span class="detail-label">Сумма:</span>
+                        <span class="detail-value" id="orderAmount">300 ₽</span>
+                    </div>
+                    <div class="detail-item">
+                        <span class="detail-label">Дата:</span>
+                        <span class="detail-value" id="orderDate">22.02.2024</span>
+                    </div>
+                </div>
+                
+                <div class="success-message">
+                    <p>Билет отправлен на вашу почту. Покажите его на входе.</p>
+                    <p>Ждем вас на катке! ❄️</p>
+                </div>
+                
+                <div class="success-actions">
+                    <a href="index.html" class="btn btn-primary">
+                        <i class="fas fa-home"></i>
+                        На главную
+                    </a>
+                    <button class="btn btn-outline" onclick="window.print()">
+                        <i class="fas fa-print"></i>
+                        Распечатать билет
+                    </button>
+                </div>
+                
+                <div class="success-qr">
+                    <p>Ваш QR-код для входа:</p>
+                    <div class="qr-code">
+                        <i class="fas fa-qrcode"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <script src="script.js"></script>
+</body>
+</html>

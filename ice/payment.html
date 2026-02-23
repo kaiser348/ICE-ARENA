@@ -1,0 +1,936 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ICE ARENA | Оплата билета</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        /* ========== GLOBAL ========== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #0B3B5C;
+            --primary-light: #1a4f72;
+            --secondary: #5BC0BE;
+            --accent: #FFD166;
+            --light: #F8F9FA;
+            --dark: #1E2B3A;
+            --gray: #6C757D;
+            --light-gray: #E9ECEF;
+            --white: #FFFFFF;
+            --shadow: 0 20px 30px -10px rgba(11,59,92,0.15);
+            --shadow-hover: 0 25px 40px -12px rgba(11,59,92,0.25);
+            --transition: all 0.3s cubic-bezier(0.25, 0.1, 0.15, 1);
+            --grid: 8px;
+            --radius-sm: 16px;
+            --radius-md: 24px;
+            --radius-lg: 32px;
+            --radius-xl: 48px;
+        }
+
+        body {
+            font-family: "Inter", sans-serif;
+            background: linear-gradient(145deg, #ffffff, #f5fafc);
+            color: var(--dark);
+            line-height: 1.6;
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 calc(var(--grid) * 3);
+        }
+
+        /* ========== HEADER ========== */
+        .header {
+            background: rgba(255,255,255,0.95);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            box-shadow: 0 4px 20px rgba(0,0,0,0.02);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .header-container {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding-top: calc(var(--grid) * 2);
+            padding-bottom: calc(var(--grid) * 2);
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 1.6rem;
+            font-weight: 800;
+            color: var(--primary);
+        }
+
+        .logo i {
+            font-size: 2rem;
+            color: var(--secondary);
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            padding: 12px 28px;
+            border-radius: 40px;
+            font-weight: 600;
+            font-size: 1rem;
+            border: 2px solid transparent;
+            cursor: pointer;
+            transition: var(--transition);
+            text-decoration: none;
+        }
+
+        .btn-outline {
+            border-color: var(--primary);
+            color: var(--primary);
+            background: transparent;
+        }
+
+        .btn-outline:hover {
+            background-color: var(--primary);
+            color: white;
+            transform: translateY(-2px);
+        }
+
+        /* ========== PAYMENT PAGE ========== */
+        .payment-page {
+            padding: calc(var(--grid) * 8) 0;
+            min-height: calc(100vh - 80px);
+        }
+
+        .payment-wrapper {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: calc(var(--grid) * 4);
+        }
+
+        /* ОСНОВНАЯ КАРТОЧКА ОПЛАТЫ */
+        .payment-card {
+            background: var(--white);
+            border-radius: var(--radius-xl);
+            padding: calc(var(--grid) * 6);
+            box-shadow: var(--shadow);
+            animation: slideIn 0.5s ease;
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .payment-header {
+            margin-bottom: calc(var(--grid) * 4);
+            text-align: center;
+        }
+
+        .payment-header h2 {
+            font-size: 2rem;
+            color: var(--primary);
+            margin-bottom: calc(var(--grid) * 1);
+        }
+
+        .payment-header p {
+            color: var(--gray);
+            font-size: 1.1rem;
+        }
+
+        .payment-amount {
+            background: var(--light);
+            padding: calc(var(--grid) * 4);
+            border-radius: var(--radius-lg);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: calc(var(--grid) * 4);
+            border: 2px dashed var(--secondary);
+        }
+
+        .amount-label {
+            font-weight: 600;
+            color: var(--gray);
+            font-size: 1.2rem;
+        }
+
+        .amount-value {
+            font-size: 2.5rem;
+            font-weight: 800;
+            color: var(--primary);
+        }
+
+        /* ТАБЫ */
+        .payment-tabs {
+            display: flex;
+            gap: 8px;
+            margin-bottom: calc(var(--grid) * 4);
+            background: var(--light);
+            padding: 8px;
+            border-radius: 50px;
+        }
+
+        .payment-tab {
+            flex: 1;
+            padding: 14px;
+            background: none;
+            border: none;
+            border-radius: 40px;
+            font-weight: 600;
+            color: var(--gray);
+            cursor: pointer;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            font-size: 1rem;
+        }
+
+        .payment-tab i {
+            font-size: 1.2rem;
+        }
+
+        .payment-tab:hover {
+            color: var(--primary);
+            background: rgba(255,255,255,0.5);
+        }
+
+        .payment-tab.active {
+            background: var(--white);
+            color: var(--primary);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+        }
+
+        /* МЕТОДЫ ОПЛАТЫ */
+        .payment-method {
+            display: none;
+            margin-bottom: calc(var(--grid) * 4);
+            animation: fadeIn 0.3s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        .payment-method.active {
+            display: block;
+        }
+
+        /* ФОРМА КАРТЫ */
+        .form-group {
+            margin-bottom: calc(var(--grid) * 4);
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: calc(var(--grid) * 3);
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: var(--primary);
+        }
+
+        input, select {
+            width: 100%;
+            padding: 16px 20px;
+            border: 2px solid var(--light-gray);
+            border-radius: var(--radius-md);
+            font-family: "Inter", sans-serif;
+            font-size: 1rem;
+            transition: var(--transition);
+            background: var(--white);
+        }
+
+        input:focus, select:focus {
+            outline: none;
+            border-color: var(--secondary);
+            box-shadow: 0 0 0 4px rgba(91,192,190,0.1);
+        }
+
+        .card-icons {
+            display: flex;
+            gap: 8px;
+            margin-top: 8px;
+        }
+
+        .card-icons i {
+            font-size: 2rem;
+            color: var(--gray);
+            opacity: 0.5;
+            transition: var(--transition);
+        }
+
+        .card-icons i.active {
+            opacity: 1;
+            color: var(--primary);
+        }
+
+        .checkbox-label {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            cursor: pointer;
+        }
+
+        .checkbox-label input[type="checkbox"] {
+            width: 20px;
+            height: 20px;
+            accent-color: var(--secondary);
+        }
+
+        .btn-submit {
+            width: 100%;
+            padding: 18px;
+            background: var(--primary);
+            color: white;
+            border: none;
+            border-radius: var(--radius-md);
+            font-weight: 700;
+            font-size: 1.2rem;
+            cursor: pointer;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+
+        .btn-submit:hover {
+            background: var(--primary-light);
+            transform: scale(1.02);
+            box-shadow: var(--shadow-hover);
+        }
+
+        /* СБП */
+        .sbp-info {
+            text-align: center;
+        }
+
+        .qr-placeholder {
+            background: var(--light);
+            border-radius: var(--radius-lg);
+            padding: calc(var(--grid) * 6);
+            margin: calc(var(--grid) * 4) 0;
+            text-align: center;
+        }
+
+        .qr-placeholder i {
+            font-size: 6rem;
+            color: var(--primary);
+            margin-bottom: calc(var(--grid) * 2);
+        }
+
+        .qr-placeholder p {
+            font-weight: 600;
+            color: var(--primary);
+            margin-bottom: 4px;
+        }
+
+        .qr-placeholder small {
+            color: var(--gray);
+        }
+
+        /* ЮMoney */
+        .yoo-info {
+            text-align: center;
+        }
+
+        .yoo-buttons {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+            margin: calc(var(--grid) * 4) 0;
+        }
+
+        .btn-yoo {
+            padding: 16px;
+            border: 2px solid var(--light-gray);
+            border-radius: var(--radius-md);
+            background: var(--white);
+            font-weight: 600;
+            color: var(--primary);
+            cursor: pointer;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+
+        .btn-yoo:hover {
+            border-color: var(--secondary);
+            transform: translateY(-2px);
+        }
+
+        /* БЕЗОПАСНОСТЬ */
+        .payment-security {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: calc(var(--grid) * 3);
+            background: rgba(91,192,190,0.1);
+            border-radius: var(--radius-lg);
+            color: var(--gray);
+            font-size: 0.9rem;
+            margin-bottom: calc(var(--grid) * 4);
+        }
+
+        .payment-security i {
+            color: var(--secondary);
+            font-size: 1.2rem;
+        }
+
+        /* ТЕСТОВЫЕ ДАННЫЕ */
+        .payment-test {
+            background: rgba(255,209,102,0.1);
+            border-radius: var(--radius-lg);
+            padding: calc(var(--grid) * 4);
+        }
+
+        .payment-test-title {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-weight: 600;
+            color: var(--primary);
+            margin-bottom: calc(var(--grid) * 2);
+        }
+
+        .payment-test-title i {
+            color: var(--accent);
+        }
+
+        .test-card {
+            background: var(--white);
+            border-radius: var(--radius-md);
+            padding: calc(var(--grid) * 3);
+            border: 2px dashed var(--accent);
+        }
+
+        .test-card-row {
+            display: flex;
+            justify-content: space-between;
+            margin: 8px 0;
+            font-size: 0.95rem;
+        }
+
+        .test-card-label {
+            color: var(--gray);
+        }
+
+        .test-card-value {
+            font-weight: 600;
+            color: var(--primary);
+            font-family: monospace;
+        }
+
+        /* ПРАВАЯ КОЛОНКА */
+        .payment-info {
+            display: flex;
+            flex-direction: column;
+            gap: calc(var(--grid) * 3);
+        }
+
+        .info-block {
+            background: var(--white);
+            border-radius: var(--radius-lg);
+            padding: calc(var(--grid) * 4);
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+        }
+
+        .info-block:hover {
+            transform: translateY(-4px);
+            box-shadow: var(--shadow-hover);
+        }
+
+        .info-block h3 {
+            color: var(--primary);
+            margin-bottom: calc(var(--grid) * 2);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 1.2rem;
+        }
+
+        .info-block h3 i {
+            color: var(--secondary);
+        }
+
+        .info-block ul {
+            list-style: none;
+        }
+
+        .info-block li {
+            margin: 12px 0;
+            color: var(--gray);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .info-block li i {
+            color: var(--secondary);
+            width: 20px;
+        }
+
+        .info-block p {
+            color: var(--gray);
+            margin: 8px 0;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .info-block p i {
+            color: var(--secondary);
+            width: 20px;
+        }
+
+        /* АДАПТИВ */
+        @media (max-width: 900px) {
+            .payment-wrapper {
+                grid-template-columns: 1fr;
+            }
+
+            .payment-tabs {
+                flex-direction: column;
+                border-radius: var(--radius-lg);
+            }
+
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+
+            .yoo-buttons {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 600px) {
+            .payment-card {
+                padding: calc(var(--grid) * 4);
+            }
+
+            .payment-amount {
+                flex-direction: column;
+                gap: 8px;
+                text-align: center;
+            }
+
+            .amount-value {
+                font-size: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- ШАПКА -->
+    <header class="header">
+        <div class="container header-container">
+            <div class="logo">
+                <i class="fas fa-skating"></i>
+                <span>ICE ARENA</span>
+            </div>
+            <a href="index.html" class="btn btn-outline">
+                <i class="fas fa-arrow-left"></i>
+                Вернуться на главную
+            </a>
+        </div>
+    </header>
+
+    <!-- ОПЛАТА -->
+    <section class="payment-page">
+        <div class="container">
+            <div class="payment-wrapper">
+                <!-- ОСНОВНАЯ КАРТОЧКА -->
+                <div class="payment-card">
+                    <div class="payment-header">
+                        <h2>Оплата входа на каток</h2>
+                        <p>Выберите удобный способ оплаты</p>
+                    </div>
+                    
+                    <!-- СУММА -->
+                    <div class="payment-amount">
+                        <span class="amount-label">К оплате:</span>
+                        <span class="amount-value">300 ₽</span>
+                    </div>
+                    
+                    <!-- ТАБЫ -->
+                    <div class="payment-tabs">
+                        <button class="payment-tab active" onclick="showPaymentMethod('card', this)">
+                            <i class="fas fa-credit-card"></i>
+                            Банковская карта
+                        </button>
+                        <button class="payment-tab" onclick="showPaymentMethod('sbp', this)">
+                            <i class="fas fa-qrcode"></i>
+                            СБП
+                        </button>
+                        <button class="payment-tab" onclick="showPaymentMethod('yoo', this)">
+                            <i class="fas fa-wallet"></i>
+                            ЮMoney
+                        </button>
+                    </div>
+                    
+                    <!-- ОПЛАТА КАРТОЙ -->
+                    <div id="payment-card" class="payment-method active">
+                        <form id="cardPaymentForm" onsubmit="processCardPayment(event)">
+                            <div class="form-group">
+                                <label>Номер карты</label>
+                                <input type="text" id="cardNumber" placeholder="5555 5555 5555 4444" maxlength="19" required>
+                                <div class="card-icons">
+                                    <i class="fab fa-cc-visa"></i>
+                                    <i class="fab fa-cc-mastercard"></i>
+                                    <i class="fab fa-cc-mir"></i>
+                                </div>
+                            </div>
+                            
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label>Срок действия</label>
+                                    <input type="text" id="cardExpiry" placeholder="MM/YY" maxlength="5" required>
+                                </div>
+                                <div class="form-group">
+                                    <label>CVC</label>
+                                    <input type="text" id="cardCvc" placeholder="123" maxlength="3" required>
+                                </div>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label>Владелец карты</label>
+                                <input type="text" id="cardName" placeholder="IVAN IVANOV">
+                            </div>
+                            
+                            <div class="form-group">
+                                <label class="checkbox-label">
+                                    <input type="checkbox" checked>
+                                    <span>Сохранить карту для будущих платежей</span>
+                                </label>
+                            </div>
+                            
+                            <button type="submit" class="btn-submit">
+                                <i class="fas fa-lock"></i>
+                                Оплатить 300 ₽
+                            </button>
+                        </form>
+                    </div>
+                    
+                    <!-- ОПЛАТА ЧЕРЕЗ СБП -->
+                    <div id="payment-sbp" class="payment-method">
+                        <div class="sbp-info">
+                            <p>Оплата через Систему быстрых платежей</p>
+                            <div class="qr-placeholder">
+                                <i class="fas fa-qrcode"></i>
+                                <p>QR-код для оплаты</p>
+                                <small>Отсканируйте в приложении вашего банка</small>
+                            </div>
+                            <button class="btn-submit" onclick="processSbpPayment()">
+                                <i class="fas fa-qrcode"></i>
+                                Получить QR-код
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <!-- ОПЛАТА ЧЕРЕЗ ЮMONEY -->
+                    <div id="payment-yoo" class="payment-method">
+                        <div class="yoo-info">
+                            <p>Выберите способ оплаты через ЮMoney</p>
+                            <div class="yoo-buttons">
+                                <button class="btn-yoo" onclick="processYooPayment('card')">
+                                    <i class="fas fa-credit-card"></i>
+                                    Банковской картой
+                                </button>
+                                <button class="btn-yoo" onclick="processYooPayment('yoo')">
+                                    <i class="fas fa-wallet"></i>
+                                    Из кошелька ЮMoney
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- БЕЗОПАСНОСТЬ -->
+                    <div class="payment-security">
+                        <i class="fas fa-shield-alt"></i>
+                        <span>Платеж защищен шифрованием SSL. Ваши данные не передаются третьим лицам.</span>
+                    </div>
+                    
+                    <!-- ТЕСТОВЫЕ ДАННЫЕ -->
+                    <div class="payment-test">
+                        <div class="payment-test-title">
+                            <i class="fas fa-flask"></i>
+                            <span>Тестовые данные для оплаты</span>
+                        </div>
+                        <div class="test-card">
+                            <div class="test-card-row">
+                                <span class="test-card-label">Номер карты:</span>
+                                <span class="test-card-value">5555 5555 5555 4444</span>
+                            </div>
+                            <div class="test-card-row">
+                                <span class="test-card-label">Срок:</span>
+                                <span class="test-card-value">12/25</span>
+                            </div>
+                            <div class="test-card-row">
+                                <span class="test-card-label">CVC:</span>
+                                <span class="test-card-value">123</span>
+                            </div>
+                            <div class="test-card-row">
+                                <span class="test-card-label">СМС-код:</span>
+                                <span class="test-card-value">123456</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- ПРАВАЯ КОЛОНКА С ИНФОРМАЦИЕЙ -->
+                <div class="payment-info">
+                    <div class="info-block">
+                        <h3>
+                            <i class="fas fa-check-circle"></i>
+                            Что включено
+                        </h3>
+                        <ul>
+                            <li><i class="fas fa-check"></i> Вход на каток на весь день</li>
+                            <li><i class="fas fa-check"></i> Пользование раздевалкой</li>
+                            <li><i class="fas fa-check"></i> Камера хранения (бесплатно)</li>
+                            <li><i class="fas fa-check"></i> Бесплатная парковка</li>
+                            <li><i class="fas fa-check"></i> Wi-Fi на территории</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="info-block">
+                        <h3>
+                            <i class="fas fa-clock"></i>
+                            Часы работы
+                        </h3>
+                        <p><i class="fas fa-calendar-week"></i> Пн-Пт: 10:00 - 22:00</p>
+                        <p><i class="fas fa-calendar-weekend"></i> Сб-Вс: 09:00 - 23:00</p>
+                        <p><i class="fas fa-broom"></i> Технический перерыв: 15:00-16:00</p>
+                    </div>
+                    
+                    <div class="info-block">
+                        <h3>
+                            <i class="fas fa-map-marker-alt"></i>
+                            Как добраться
+                        </h3>
+                        <p><i class="fas fa-location-dot"></i> ул. Ледовая, 15</p>
+                        <p><i class="fas fa-subway"></i> м. Спортивная, 5 мин пешком</p>
+                        <p><i class="fas fa-bus"></i> Автобусы: 12, 24, 35</p>
+                    </div>
+                    
+                    <div class="info-block">
+                        <h3>
+                            <i class="fas fa-question-circle"></i>
+                            Нужна помощь?
+                        </h3>
+                        <p><i class="fas fa-phone"></i> +7 (999) 123-45-67</p>
+                        <p><i class="fas fa-envelope"></i> support@ice-arena.ru</p>
+                        <p><i class="fas fa-telegram"></i> @ice_arena_support</p>
+                    </div>
+                    
+                    <div class="info-block">
+                        <h3>
+                            <i class="fas fa-star"></i>
+                            Преимущества
+                        </h3>
+                        <ul>
+                            <li><i class="fas fa-snowflake"></i> Искусственный лед</li>
+                            <li><i class="fas fa-temperature-low"></i> Комфортная температура</li>
+                            <li><i class="fas fa-music"></i> Музыкальное сопровождение</li>
+                            <li><i class="fas fa-cafe"></i> Кафе на территории</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <script>
+        // ПЕРЕКЛЮЧЕНИЕ СПОСОБОВ ОПЛАТЫ
+        function showPaymentMethod(method, element) {
+            // Убираем активный класс у всех табов
+            document.querySelectorAll('.payment-tab').forEach(tab => {
+                tab.classList.remove('active');
+            });
+            
+            // Добавляем активный класс текущему табу
+            element.classList.add('active');
+            
+            // Скрываем все методы оплаты
+            document.querySelectorAll('.payment-method').forEach(m => {
+                m.classList.remove('active');
+            });
+            
+            // Показываем выбранный метод
+            document.getElementById(`payment-${method}`).classList.add('active');
+        }
+
+        // ФОРМАТИРОВАНИЕ НОМЕРА КАРТЫ
+        document.addEventListener('DOMContentLoaded', function() {
+            const cardInput = document.getElementById('cardNumber');
+            if (cardInput) {
+                cardInput.addEventListener('input', function(e) {
+                    let value = e.target.value.replace(/\D/g, '');
+                    value = value.substring(0, 16);
+                    
+                    let formatted = '';
+                    for (let i = 0; i < value.length; i++) {
+                        if (i > 0 && i % 4 === 0) {
+                            formatted += ' ';
+                        }
+                        formatted += value[i];
+                    }
+                    
+                    e.target.value = formatted;
+                    
+                    // Подсветка иконки карты
+                    const firstDigit = value[0];
+                    const icons = document.querySelectorAll('.card-icons i');
+                    icons.forEach(icon => icon.classList.remove('active'));
+                    
+                    if (firstDigit === '4') {
+                        document.querySelector('.fa-cc-visa').classList.add('active');
+                    } else if (firstDigit === '5') {
+                        document.querySelector('.fa-cc-mastercard').classList.add('active');
+                    } else if (firstDigit === '2') {
+                        document.querySelector('.fa-cc-mir').classList.add('active');
+                    }
+                });
+            }
+
+            // ФОРМАТИРОВАНИЕ СРОКА ДЕЙСТВИЯ
+            const expiryInput = document.getElementById('cardExpiry');
+            if (expiryInput) {
+                expiryInput.addEventListener('input', function(e) {
+                    let value = e.target.value.replace(/\D/g, '');
+                    value = value.substring(0, 4);
+                    
+                    if (value.length > 2) {
+                        value = value.substring(0, 2) + '/' + value.substring(2);
+                    }
+                    
+                    e.target.value = value;
+                });
+            }
+
+            // ФОРМАТИРОВАНИЕ CVC
+            const cvcInput = document.getElementById('cardCvc');
+            if (cvcInput) {
+                cvcInput.addEventListener('input', function(e) {
+                    e.target.value = e.target.value.replace(/\D/g, '').substring(0, 3);
+                });
+            }
+        });
+
+        // ОБРАБОТКА ОПЛАТЫ КАРТОЙ
+        function processCardPayment(event) {
+            event.preventDefault();
+            
+            const cardNumber = document.getElementById('cardNumber').value.replace(/\s/g, '');
+            const expiry = document.getElementById('cardExpiry').value;
+            const cvc = document.getElementById('cardCvc').value;
+            
+            if (cardNumber.length < 16) {
+                alert('Пожалуйста, введите корректный номер карты');
+                return;
+            }
+            
+            if (!expiry || expiry.length < 5) {
+                alert('Пожалуйста, введите срок действия карты');
+                return;
+            }
+            
+            if (cvc.length < 3) {
+                alert('Пожалуйста, введите CVC-код');
+                return;
+            }
+            
+            // Показываем загрузку
+            const submitBtn = event.target.querySelector('button[type="submit"]');
+            const originalText = submitBtn.innerHTML;
+            submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Обработка платежа...';
+            submitBtn.disabled = true;
+            
+            // Имитация обработки платежа
+            setTimeout(() => {
+                // Сохраняем данные об оплате
+                localStorage.setItem('paymentData', JSON.stringify({
+                    orderNumber: 'ICE-' + Date.now(),
+                    amount: '300',
+                    date: new Date().toLocaleDateString(),
+                    time: new Date().toLocaleTimeString(),
+                    method: 'card'
+                }));
+                
+                // Перенаправляем на страницу успеха
+                window.location.href = 'success.html';
+            }, 2000);
+        }
+
+        // ОБРАБОТКА ОПЛАТЫ ЧЕРЕЗ СБП
+        function processSbpPayment() {
+            const btn = event.target;
+            const originalText = btn.innerHTML;
+            btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Генерация QR-кода...';
+            btn.disabled = true;
+            
+            setTimeout(() => {
+                alert('В тестовом режиме оплата через СБП симулируется. Нажмите ОК для продолжения.');
+                
+                localStorage.setItem('paymentData', JSON.stringify({
+                    orderNumber: 'ICE-' + Date.now(),
+                    amount: '300',
+                    date: new Date().toLocaleDateString(),
+                    time: new Date().toLocaleTimeString(),
+                    method: 'sbp'
+                }));
+                
+                window.location.href = 'success.html';
+            }, 1500);
+        }
+
+        // ОБРАБОТКА ОПЛАТЫ ЧЕРЕЗ ЮMONEY
+        function processYooPayment(method) {
+            alert(`В тестовом режиме оплата через ЮMoney (${method}) симулируется.`);
+            
+            localStorage.setItem('paymentData', JSON.stringify({
+                orderNumber: 'ICE-' + Date.now(),
+                amount: '300',
+                date: new Date().toLocaleDateString(),
+                time: new Date().toLocaleTimeString(),
+                method: 'yoomoney'
+            }));
+            
+            window.location.href = 'success.html';
+        }
+    </script>
+</body>
+</html>

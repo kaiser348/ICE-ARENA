@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ICE ARENA | Главная</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- ШАПКА -->
+    <header class="header">
+        <div class="container header-container">
+            <div class="logo">
+                
+                <span>ICE ARENA</span>
+            </div>
+            
+            <nav class="nav">
+                <a href="#hero">Главная</a>
+                <a href="#prices">Цены</a>
+                <a href="#booking">Бронирование</a>
+                <a href="#skates">Коньки</a>
+                <a href="#contacts">Контакты</a>
+            </nav>
+            
+            <button class="btn btn-primary" onclick="location.href='payment.html'">
+                <i class="fas fa-ticket-alt"></i>
+                Купить билет
+            </button>
+            
+            <button class="mobile-menu-toggle">
+                <i class="fas fa-bars"></i>
+            </button>
+        </div>
+    </header>
+
+    <!-- О НАС -->
+    <section class="hero" id="hero">
+        <div class="container hero-container">
+            <div class="hero-content">
+                <h1>Лёд ждёт<br>тебя</h1>
+                <p>Лучший каток города с профессиональным покрытием. Вход 300₽ на весь день. Аренда коньков от 150₽/час.</p>
+                <div class="hero-buttons">
+                    <button class="btn btn-primary btn-large" onclick="location.href='payment.html'">
+                        <i class="fas fa-ticket-alt"></i>
+                        Купить билет — 300₽
+                    </button>
+                    <button class="btn btn-outline btn-large" onclick="scrollToBooking()">
+                        <i class="fas fa-calendar-check"></i>
+                        Забронировать коньки
+                    </button>
+                </div>
+            </div>
+            <div class="hero-image">
+                <div class="hero-image-inner"></div>
+            </div>
+        </div>
+    </section>
+
+
+
+    <!-- ЦЕНЫ -->
+    <section class="prices" id="prices">
+        <div class="container">
+            <div class="section-header">
+                <h2>Цены</h2>
+                <p>Прозрачные цены без скрытых платежей</p>
+            </div>
+            
+            <div class="prices-grid">
+                <div class="price-card">
+                    <div class="price-card-header">
+                        <i class="fas fa-ticket-alt"></i>
+                        <h3>Входной билет</h3>
+                    </div>
+                    <div class="price-card-price">
+                        300 ₽
+                        <small>на весь день</small>
+                    </div>
+                    <ul class="price-card-features">
+                        <li><i class="fas fa-check"></i> Весь день катания</li>
+                        <li><i class="fas fa-check"></i> Раздевалка</li>
+                        <li><i class="fas fa-check"></i> Камера хранения</li>
+                        <li><i class="fas fa-check"></i> Можно со своими коньками</li>
+                    </ul>
+                    <button class="btn btn-primary" style="width:100%;" onclick="location.href='payment.html'">
+                        Купить билет
+                    </button>
+                </div>
+                
+                <div class="price-card popular">
+                    <div class="price-card-badge">Популярное</div>
+                    <div class="price-card-header">
+                        <i class="fas fa-ice-skate"></i>
+                        <h3>Аренда коньков</h3>
+                    </div>
+                    <div class="price-card-price">
+                        150 ₽
+                        <small>в час</small>
+                    </div>
+                    <ul class="price-card-features">
+                        <li><i class="fas fa-check"></i> Профессиональные коньки</li>
+                        <li><i class="fas fa-check"></i> Любой размер (26-47)</li>
+                        <li><i class="fas fa-check"></i> Выбор модели</li>
+                        <li><i class="fas fa-check"></i> Заточка включена</li>
+                    </ul>
+                    <button class="btn btn-outline" style="width:100%;" onclick="scrollToBooking()">
+                        Забронировать
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ФОРМА БРОНИРОВАНИЯ -->
+    <section class="booking" id="booking">
+        <div class="container">
+            <div class="section-header">
+                <h2>Бронирование коньков</h2>
+                <p>Заполните форму и мы подготовим коньки к вашему приходу</p>
+            </div>
+            
+            <div class="booking-form-container">
+                <form id="bookingForm" class="booking-form">
+                    <div class="form-group">
+                        <label for="fio">ФИО *</label>
+                        <input type="text" id="fio" placeholder="Иванов Иван Иванович" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="phone">Телефон *</label>
+                        <input type="tel" id="phone" placeholder="+7 (999) 123-45-67" required>
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="hours">Часы аренды</label>
+                            <select id="hours">
+                                <option value="1">1 час (150₽)</option>
+                                <option value="2">2 часа (300₽)</option>
+                                <option value="3">3 часа (450₽)</option>
+                                <option value="4">4 часа (600₽)</option>
+                            </select>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label class="checkbox-label">
+                            <input type="checkbox" id="needSkates" checked>
+                            <span>Мне нужны коньки напрокат</span>
+                        </label>
+                    </div>
+                    
+                    <div id="skatesDetails">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="skateSize">Размер</label>
+                                <select id="skateSize">
+                                    <option value="">Выберите размер</option>
+                                    <option>26</option><option>27</option><option>28</option><option>29</option><option>30</option>
+                                    <option>31</option><option>32</option><option>33</option><option>34</option><option>35</option>
+                                    <option>36</option><option>37</option><option>38</option><option>39</option><option>40</option>
+                                    <option>41</option><option>42</option><option>43</option><option>44</option><option>45</option>
+                                    <option>46</option><option>47</option>
+                                </select>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="skateModel">Модель</label>
+                                <select id="skateModel">
+                                    <option>Фигурные (стандарт)</option>
+                                    <option>Хоккейные</option>
+                                    <option>Прогулочные</option>
+                                    <option>Детские</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <button type="submit" class="btn-submit" id="bookingSubmitBtn">
+                        <i class="fas fa-calendar-check"></i>
+                        Забронировать и оплатить
+                    </button>
+                </form>
+                
+                <div class="booking-info">
+                    <div class="info-card">
+                        <i class="fas fa-info-circle"></i>
+                        <h4>Как это работает</h4>
+                        <ol>
+                            <li>Заполните форму</li>
+                            <li>Оплатите онлайн</li>
+                            <li>Получите подтверждение</li>
+                            <li>Приходите на каток</li>
+                        </ol>
+                    </div>
+                    
+                    <div class="info-card">
+                        <i class="fas fa-clock"></i>
+                        <h4>Часы работы</h4>
+                        <p>Пн-Пт: 10:00 - 22:00</p>
+                        <p>Сб-Вс: 09:00 - 23:00</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+
+    <!-- ПОДВАЛ -->
+    <footer class="footer" id="contacts">
+        <div class="container footer-container">
+            <div class="footer-info">
+                <div class="logo">
+                  
+                    <span>ICE ARENA</span>
+                </div>
+                <p>Современный каток с профессиональным покрытием. Ждем вас каждый день!</p>
+            </div>
+            
+            <div class="footer-contacts">
+                <h4>Контакты</h4>
+                <p><i class="fas fa-map-marker-alt"></i> ул. Ледовая, 15</p>
+                <p><i class="fas fa-phone"></i> +7 (999) 123-45-67</p>
+                <p><i class="fas fa-envelope"></i> info@ice-arena.ru</p>
+            </div>
+            
+            <div class="footer-hours">
+                <h4>Часы работы</h4>
+                <p>Пн-Пт: 10:00 - 22:00</p>
+                <p>Сб-Вс: 09:00 - 23:00</p>
+            </div>
+        </div>
+        
+        <div class="container footer-bottom">
+         
+            <div class="social-links">
+                <a href="#"><i class="fab fa-instagram"></i></a>
+                <a href="#"><i class="fab fa-telegram"></i></a>
+                <a href="#"><i class="fab fa-vk"></i></a>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
